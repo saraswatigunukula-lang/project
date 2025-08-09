@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <title>Purple Business Portal — Slide</title>
+  <style>
+    :root{
+      --purple-1: #6A0DAD;
+      --purple-2: #7E2BC2;
+      --bg: linear-gradient(135deg, #6A0DAD 0%, #7E2BC2 60%, #8f4dd6 100%);
+      --card-bg: rgba(255,255,255,0.07);
+      --card-accent: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.06);
+      --white: #ffffff;
+      --muted-white: rgba(255,255,255,0.92);
+      --shadow: 0 8px 24px rgba(0,0,0,0.18);
+      --radius: 14px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html,body{height:100%;margin:0;}
+    body{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--bg);
+      color:var(--muted-white);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    .slide {
+      width: min(1200px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 18px;
+      padding: 48px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    /* Left column header */
+    .head {
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+
+    .logo-wrap{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo {
+      width:72px;
+      height:72px;
+      border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #8f4dd6 0%, #6A0DAD 55%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18), inset 0 -4px 8px rgba(0,0,0,0.06);
+      flex:0 0 72px;
+    }
+
+    .logo svg { width:44px; height:44px; display:block; }
+
+    .title {
+      font-size:44px;
+      line-height:1.02;
+      margin:0;
+      color:var(--white);
+      font-weight:700;
+      letter-spacing:-0.6px;
+    }
+
+    .desc {
+      color: var(--muted-white);
+      font-size:16.5px;
+      line-height:1.6;
+      margin:0;
+      max-width:470px;
+      opacity:0.98;
+    }
+
+    /* Right area: grid of cards */
+    .cards {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:20px;
+      align-self:start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      border: 1px solid var(--glass-border);
+      min-height: 120px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,0.22); }
+
+    .card h3 {
+      margin:0 0 8px 0;
+      font-size:20px;
+      color:var(--white);
+      font-weight:700;
+    }
+
+    .card p {
+      margin:0;
+      color:rgba(255,255,255,0.9);
+      font-size:14.5px;
+      line-height:1.5;
+      opacity:0.95;
+    }
+
+    /* Make layout responsive */
+    @media (max-width: 980px){
+      .slide { grid-template-columns: 1fr; padding: 28px; }
+      .head { order: 1; }
+      .cards { order: 2; grid-template-columns: 1fr; margin-top:8px; }
+      .title { font-size:34px; }
+    }
+
+    /* small decorative left column boxes below description */
+    .left-bottom {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .mini {
+      background: rgba(255,255,255,0.02);
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      font-size:13px;
+      color:rgba(255,255,255,0.9);
+    }
+
+    /* subtle inner shadow for the big container */
+    .slide::after{
+      content:"";
+      position:absolute;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide" role="main" aria-label="Purple Business Portal Slide">
+    <!-- LEFT COLUMN -->
+    <section class="head" aria-label="Intro">
+      <div style="display:flex;align-items:center;justify-content:flex-start;gap:16px;">
+        <div class="logo" aria-hidden="true">
+          <!-- inline SVG P logo -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="P logo">
+            <circle cx="50" cy="50" r="50" fill="none"/>
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#8f4dd6"/>
+                <stop offset="1" stop-color="#6A0DAD"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="48" fill="url(#g1)"/>
+            <text x="50%" y="57%" text-anchor="middle" font-family="Segoe UI, Arial" font-size="44" fill="#fff" font-weight="700">P</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Purple Business Portal</h1>
+        </div>
+      </div>
+
+      <p class="desc">
+        I built a Purple Business Portal where businesses can showcase their brand and customers can apply for services or partnerships online. I used HTML for structure, CSS for a purple-themed design, and JavaScript for interactivity and data storage using LocalStorage. The portal is split into four pages: Home, Dashboard for business owners, Showcase for public viewing, and an Application Form for customer requests. The purple logo is an inline SVG, so it works without any image files.
+      </p>
+
+      <div class="left-bottom" aria-hidden="true">
+        <div class="mini">Clean purple brand identity</div>
+        <div class="mini">LocalStorage demo data</div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Cards -->
+    <aside class="cards" aria-label="Features">
+      <div class="card">
+        <h3>Home</h3>
+        <p>Introduction to the portal, the brand, and navigation to other pages.</p>
+      </div>
+
+      <div class="card">
+        <h3>Dashboard</h3>
+        <p>Form for business owners to add name, description, logo URL and marketing material.</p>
+      </div>
+
+      <div class="card">
+        <h3>Showcase</h3>
+        <p>Displays a responsive grid of business cards (logo, name, description, marketing link).</p>
+      </div>
+
+      <div class="card">
+        <h3>Application Form</h3>
+        <p>Customer entry form to apply for services or partnerships (with Service / Partnership choice).</p>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
+
+</body>
+</html>
